@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bg20xbkvvxv2k"]
+
+[ext_resource type="Texture2D" uid="uid://ca0higop85dk2" path="res://assetpack/assetpack/Bonus (player ship)/sprite_player_spaceship_up_down.png" id="2_fp1si"]
+[ext_resource type="Texture2D" uid="uid://bgf32hkr3ifam" path="res://assetpack/assetpack/parallax/skies/Sky_sky.png" id="3_5441b"]
+[ext_resource type="Script" uid="uid://8wloqjo8l5pf" path="res://Script's/parallax.gd" id="3_mudu5"]
+[ext_resource type="Texture2D" uid="uid://cgmknmakdktap" path="res://assetpack/assetpack/parallax/skies/Sky_back_mountain.png" id="4_mudu5"]
+[ext_resource type="Texture2D" uid="uid://cfy3gj6l4qf6s" path="res://assetpack/assetpack/parallax/skies/sky_front_mountain.png" id="5_x3sjo"]
+[ext_resource type="Script" uid="uid://cqikkryqwskd7" path="res://Script's/player.gd" id="6_mudu5"]
+[ext_resource type="Texture2D" uid="uid://36dhnmx224lx" path="res://assetpack/assetpack/parallax/skies/sky_cloud_floor_2.png" id="6_u1fri"]
+[ext_resource type="Script" uid="uid://b3hn78sgfand8" path="res://Script's/generator.gd" id="8_x3sjo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfj2i"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(0, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4s2q"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(350, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5441b"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(700, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mudu5"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(1050, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3sjo"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(1400, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1fri"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(1750, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oekie"]
+atlas = ExtResource("2_fp1si")
+region = Rect2(2100, 0, 350, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nhwxj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfj2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4s2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5441b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mudu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3sjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1fri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oekie")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_catml"]
+radius = 31.0
+height = 144.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mmgc"]
+size = Vector2(1174, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdcqf"]
+size = Vector2(20, 675)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4mi2i"]
+size = Vector2(22, 676)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjxrc"]
+size = Vector2(1171, 20)
+
+[node name="Game" type="Node2D" unique_id=892563704]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=184559117]
+position = Vector2(131, 307)
+script = ExtResource("6_mudu5")
+
+[node name="Player_Image" type="AnimatedSprite2D" parent="Player" unique_id=1221729903]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_nhwxj")
+autoplay = "default"
+frame_progress = 0.31970578
+
+[node name="Player_Body" type="CollisionShape2D" parent="Player" unique_id=958206084]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_catml")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1994327607]
+position = Vector2(-1, -7)
+
+[node name="Top" type="CollisionShape2D" parent="Wall" unique_id=353627521]
+position = Vector2(577, 0)
+shape = SubResource("RectangleShape2D_3mmgc")
+
+[node name="Left" type="CollisionShape2D" parent="Wall" unique_id=2140449212]
+position = Vector2(0, 327.5)
+shape = SubResource("RectangleShape2D_gdcqf")
+
+[node name="Right" type="CollisionShape2D" parent="Wall" unique_id=1586612678]
+position = Vector2(1149, 328)
+shape = SubResource("RectangleShape2D_4mi2i")
+
+[node name="Down" type="CollisionShape2D" parent="Wall" unique_id=1431115276]
+position = Vector2(575.5, 652)
+shape = SubResource("RectangleShape2D_xjxrc")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=413887527]
+script = ExtResource("3_mudu5")
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground" unique_id=9348902]
+position = Vector2(-1, -7)
+motion_scale = Vector2(0.05, 0.05)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Sky" unique_id=1892672110]
+position = Vector2(573.5, 506)
+scale = Vector2(0.61526316, 1)
+texture = ExtResource("3_5441b")
+
+[node name="Back_Mountain" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1676474500]
+position = Vector2(-1, -7)
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Back_Mountain" unique_id=1641267550]
+position = Vector2(574.5, 331)
+scale = Vector2(0.6163158, 0.66)
+texture = ExtResource("4_mudu5")
+
+[node name="Front_Mountain" type="ParallaxLayer" parent="ParallaxBackground" unique_id=316517862]
+position = Vector2(-1, -7)
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Front_Mountain" unique_id=1575163999]
+position = Vector2(578.5, 326.5)
+scale = Vector2(0.61526316, 0.663)
+texture = ExtResource("5_x3sjo")
+
+[node name="Cloud" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1401852735]
+position = Vector2(-1, -7)
+motion_scale = Vector2(3, 3)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Cloud" unique_id=879259608]
+position = Vector2(578.5, 325.5)
+scale = Vector2(0.61526316, 0.665)
+texture = ExtResource("6_u1fri")
+
+[node name="Generator" type="Node2D" parent="." unique_id=1318430230]
+script = ExtResource("8_x3sjo")
+
+[node name="Timer" type="Timer" parent="Generator" unique_id=379713901]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Generator/Timer" to="Generator" method="timeout"]
